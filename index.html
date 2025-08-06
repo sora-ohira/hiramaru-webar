@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ひら麻呂ARフォトフレーム</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.4/dist/mindar-face.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.2.0/dist/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.4/dist/mindar-face-aframe.prod.js"></script>
+    <style>
+      body, html { margin: 0; padding: 0; overflow: hidden; height: 100%; }
+      #capture-button {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 20px;
+        font-size: 18px;
+        z-index: 10;
+        background-color: white;
+        border: 2px solid #000;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="capture-button">📸 撮影</button>
+    <a-scene id="scene" mindar-face embedded color-space="sRGB"
+             renderer="precision: mediump;" vr-mode-ui="enabled: false"
+             device-orientation-permission-ui="enabled: false">
+      <a-assets>
+        <img id="frame" src="frame.png" />
+      </a-assets>
+
+      <a-camera position="0 0 0"></a-camera>
+
+      <a-entity mindar-face-target="anchorIndex: 168">
+        <a-image src="#frame" position="0 0 0" scale="1.5 1.5 1"></a-image>
+      </a-entity>
+    </a-scene>
+
+    <script>
+      const button = document.getElementById('capture-button');
+      button.addEventListener('click', () => {
+        const sceneEl = document.querySelector("a-scene");
+        html2canvas(sceneEl, {useCORS: true}).then(canvas => {
+          const link = document.createElement('a');
+          link.download = 'photo.png';
+          link.href = canvas.toDataURL();
+          link.click();
+        });
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  </body>
+</html>
